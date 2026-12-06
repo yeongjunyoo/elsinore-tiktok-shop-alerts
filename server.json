@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.yeongjunyoo/elsinore-tiktok-shop-alerts",
+  "title": "Elsinore: US TikTok Shop Competitor Price & New-Product Alerts",
+  "description": "Zero-auth live US TikTok Shop competitor monitoring: price drops, promo swaps, new SKU launches, and URL resolution with direct TikTok links.",
+  "version": "1.0.0",
+  "websiteUrl": "https://elsinore.app",
+  "repository": {
+    "url": "https://github.com/yeongjunyoo/elsinore-tiktok-shop-alerts",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.elsinore.app/mcp"
+    }
+  ]
+}

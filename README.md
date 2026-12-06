@@ -13,8 +13,21 @@ Every change includes an **exact check timestamp** and a **direct TikTok Shop so
 
 ## What's Included
 
-### 1. Zero-Auth MCP Server (`mcp/server.mjs`)
+### 1. Zero-Auth MCP Server (Remote Streamable HTTP + Local Stdio)
 Give Claude Desktop, Cursor, Windsurf, or any MCP-compatible agent live access to US TikTok Shop competitor catalogs and change logs — **no API key or TikTok Seller OAuth required**.
+
+**Option A — Hosted Remote MCP (Zero Install, Recommended):**
+```json
+{
+  "mcpServers": {
+    "elsinore": {
+      "url": "https://api.elsinore.app/mcp"
+    }
+  }
+}
+```
+
+**Option B — Local Stdio (`mcp/server.mjs`):**
 
 **Available MCP Tools:**
 - `list_tracked_stores` — list public US TikTok Shop stores with active SKU counts & change volume
