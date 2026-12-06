@@ -13,12 +13,16 @@ import readline from "node:readline";
 const API = (process.env.ELSINORE_API_BASE || "https://api.elsinore.app").replace(/\/+$/, "");
 const SITE = "https://elsinore.app";
 
+// MCP tool annotations: every tool only reads public Elsinore data.
+const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+
 const TOOLS = [
   {
     name: "list_tracked_stores",
     description:
       "List public US TikTok Shop storefronts tracked by Elsinore, including seller_id, slug, shop_name, active_products, and recent public change counts.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { title: "List tracked TikTok Shop stores", ...READ_ONLY },
   },
   {
     name: "resolve_tiktok_shop_url",
@@ -32,6 +36,7 @@ const TOOLS = [
       required: ["url"],
       additionalProperties: false,
     },
+    annotations: { title: "Resolve a TikTok Shop link to a seller", ...READ_ONLY, openWorldHint: true },
   },
   {
     name: "get_store_events",
@@ -42,10 +47,11 @@ const TOOLS = [
       properties: {
         seller_id: { type: "string", description: "Numeric TikTok Shop seller_id (or pass slug instead)" },
         slug: { type: "string", description: "Elsinore store slug, e.g. 'tarte-cosmetics' or 'cosrx-us'" },
-        limit: { type: "integer", minimum: 1, maximum: 200, default: 50 },
+        limit: { type: "integer", minimum: 1, maximum: 200, default: 50, description: "Maximum number of events to return, newest first." },
       },
       additionalProperties: false,
     },
+    annotations: { title: "Get a store's recent changes", ...READ_ONLY },
   },
   {
     name: "get_store_products",
@@ -56,11 +62,12 @@ const TOOLS = [
       properties: {
         seller_id: { type: "string", description: "Numeric TikTok Shop seller_id (or pass slug instead)" },
         slug: { type: "string", description: "Elsinore store slug, e.g. 'medicube-us-store'" },
-        sort: { type: "string", enum: ["new", "rising", "sold"], default: "new" },
-        limit: { type: "integer", minimum: 1, maximum: 200, default: 25 },
+        sort: { type: "string", enum: ["new", "rising", "sold"], default: "new", description: "'new' = newest listings, 'rising' = highest recent daily sales rate, 'sold' = highest cumulative sold count." },
+        limit: { type: "integer", minimum: 1, maximum: 200, default: 25, description: "Maximum number of products to return." },
       },
       additionalProperties: false,
     },
+    annotations: { title: "List a store's products", ...READ_ONLY },
   },
   {
     name: "get_recent_events",
@@ -69,10 +76,11 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        limit: { type: "integer", minimum: 1, maximum: 200, default: 50 },
+        limit: { type: "integer", minimum: 1, maximum: 200, default: 50, description: "Maximum number of events to return, newest first." },
       },
       additionalProperties: false,
     },
+    annotations: { title: "Get recent changes across all stores", ...READ_ONLY },
   },
 ];
 
