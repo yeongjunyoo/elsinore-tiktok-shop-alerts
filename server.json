@@ -7,14 +7,14 @@
   "websiteUrl": "https://elsinore.app",
   "icons": [
     {
-      "src": "https://elsinore.app/_astro/app-icon-512.CMFbkdnm.png",
+      "src": "https://elsinore.app/icon-512.png",
       "mimeType": "image/png",
       "sizes": [
         "512x512"
       ]
     },
     {
-      "src": "https://elsinore.app/_astro/favicon-32.D-R3tPt2.svg",
+      "src": "https://elsinore.app/icon.svg",
       "mimeType": "image/svg+xml",
       "sizes": [
         "any"

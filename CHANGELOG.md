@@ -9,6 +9,9 @@ All notable changes to this project are documented here. The format follows
 - `SECURITY.md`, this changelog, and a GitHub Actions CI workflow (`node --check`, JSON validation, offline MCP stdio smoke test).
 - `server.json` `icons` (512x512 PNG and SVG, served from `https://elsinore.app`), validated against the 2025-12-11 server schema.
 
+### Changed
+- `server.json` icon URLs now point at stable, unhashed paths (`https://elsinore.app/icon-512.png`, `https://elsinore.app/icon.svg`) instead of build-hashed `/_astro/` assets, so a site rebuild can no longer break them. Version stays 1.0.0 (matches `mcp/server.mjs`); the Official MCP Registry republish is a separate owner step.
+
 ## [1.0.0] - 2026-12-06
 
 ### Added
