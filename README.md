@@ -5,6 +5,7 @@ Open-source MCP server, Google Sheets tracker, n8n workflow template, and signed
 Every change includes an **exact check timestamp** and a **direct TikTok Shop source link**. Zero estimated GMV or guessed revenue.
 
 - **Web app (Free for up to 3 shops, no card):** [elsinore.app](https://elsinore.app/?ref=gh_oss)
+- **Live public indexes:** [Price drops & promo swaps](https://elsinore.app/price-drops?ref=gh_oss) · [New product launches](https://elsinore.app/new-products?ref=gh_oss) · [Atom feed](https://elsinore.app/feed.xml)
 - **Live public store pages:** [elsinore.app/stores](https://elsinore.app/stores?ref=gh_oss) (e.g. [Tarte Cosmetics](https://elsinore.app/stores/tarte-cosmetics?ref=gh_oss), [COSRX US](https://elsinore.app/stores/cosrx-us?ref=gh_oss), [medicube US Store](https://elsinore.app/stores/medicube-us-store?ref=gh_oss), [Fashion Nova](https://elsinore.app/stores/fashion-nova?ref=gh_oss))
 - **Public unauthenticated JSON API:** `https://api.elsinore.app/v1/stores`, `/v1/events`, `/v1/resolve?url=...`
 
