@@ -1,12 +1,40 @@
 # Elsinore — US TikTok Shop Competitor Price & New-Product Alert Toolkit
 
-Open-source MCP server, Google Sheets tracker, n8n workflow template, and signed webhook receiver for **[Elsinore](https://elsinore.app/?ref=gh_oss)** — the US TikTok Shop competitor price, promotion, and new-product tracker.
+[![Official MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-app.elsinore%2Ftiktok--shop--alerts-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=elsinore)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Glama MCP connector](https://glama.ai/mcp/connectors/app.elsinore/tiktok-shop-alerts/badges/score.svg)](https://glama.ai/mcp/connectors/app.elsinore/tiktok-shop-alerts)
+
+Open-source MCP server, Google Sheets tracker, n8n workflow template, and signed webhook receiver for **[Elsinore](https://elsinore.app/?ref=gh_readme)** — the US TikTok Shop competitor price, promotion, and new-product tracker.
 
 Every change includes an **exact check timestamp** and a **direct TikTok Shop source link**. Zero estimated GMV or guessed revenue.
 
-- **Web app (Free for up to 3 shops, no card):** [elsinore.app](https://elsinore.app/?ref=gh_oss)
-- **Live public indexes:** [Price drops & promo swaps](https://elsinore.app/price-drops?ref=gh_oss) · [New product launches](https://elsinore.app/new-products?ref=gh_oss) · [Atom feed](https://elsinore.app/feed.xml)
-- **Live public store pages:** [elsinore.app/stores](https://elsinore.app/stores?ref=gh_oss) (e.g. [Tarte Cosmetics](https://elsinore.app/stores/tarte-cosmetics?ref=gh_oss), [COSRX US](https://elsinore.app/stores/cosrx-us?ref=gh_oss), [medicube US Store](https://elsinore.app/stores/medicube-us-store?ref=gh_oss), [Fashion Nova](https://elsinore.app/stores/fashion-nova?ref=gh_oss))
+## Use it in 60 seconds
+
+Hosted remote MCP server (Streamable HTTP) at `https://api.elsinore.app/mcp` — no API key, no sign-up, no TikTok Seller OAuth.
+
+**Claude Code:**
+```bash
+claude mcp add --transport http elsinore https://api.elsinore.app/mcp
+```
+
+**Claude Desktop / claude.ai:** Settings → Connectors → *Add custom connector* → paste `https://api.elsinore.app/mcp`.
+
+**Cursor** (`.cursor/mcp.json`):
+```json
+{"mcpServers":{"elsinore":{"url":"https://api.elsinore.app/mcp"}}}
+```
+
+Then ask your agent, e.g. *"What price changes and new products did tracked US TikTok Shop stores post recently?"* — it will call `get_recent_events`. Tools: `list_tracked_stores`, `resolve_tiktok_shop_url`, `get_store_events`, `get_store_products`, `get_recent_events`.
+
+You can also browse the tools and test the endpoint online via the [Glama connector listing](https://glama.ai/mcp/connectors/app.elsinore/tiktok-shop-alerts).
+
+**For sellers (no code):** get free email alerts when competitors change prices or launch products at [elsinore.app](https://elsinore.app/?ref=gh_readme) (free for up to 3 shops, no card).
+
+---
+
+- **Web app (Free for up to 3 shops, no card):** [elsinore.app](https://elsinore.app/?ref=gh_readme)
+- **Live public indexes:** [Price drops & promo swaps](https://elsinore.app/price-drops?ref=gh_readme) · [New product launches](https://elsinore.app/new-products?ref=gh_readme) · [Atom feed](https://elsinore.app/feed.xml)
+- **Live public store pages:** [elsinore.app/stores](https://elsinore.app/stores?ref=gh_readme) (e.g. [Tarte Cosmetics](https://elsinore.app/stores/tarte-cosmetics?ref=gh_readme), [COSRX US](https://elsinore.app/stores/cosrx-us?ref=gh_readme), [medicube US Store](https://elsinore.app/stores/medicube-us-store?ref=gh_readme), [Fashion Nova](https://elsinore.app/stores/fashion-nova?ref=gh_readme))
 - **Public unauthenticated JSON API:** `https://api.elsinore.app/v1/stores`, `/v1/events`, `/v1/resolve?url=...`
 
 ---
@@ -60,7 +88,7 @@ Automatically syncs daily US TikTok Shop price drops, promo-badge swaps, and new
 Import directly into n8n to poll `api.elsinore.app/v1/events`, deduplicate seen events, and push new competitor changes to Slack or Discord.
 
 ### 4. Signed Webhook Receiver (`webhook-receiver/server.mjs`)
-Zero-dependency Node.js server verifying `X-Elsinore-Signature` (`HMAC-SHA256`) for [Elsinore Pro](https://elsinore.app/pricing?ref=gh_oss) instant webhooks ($19/month for up to 25 shops, up to 4 checks/day, 1-year history & CSV exports).
+Zero-dependency Node.js server verifying `X-Elsinore-Signature` (`HMAC-SHA256`) for [Elsinore Pro](https://elsinore.app/pricing?ref=gh_readme) instant webhooks ($19/month for up to 25 shops, up to 4 checks/day, 1-year history & CSV exports).
 
 ```bash
 ELSINORE_WEBHOOK_SECRET=els_your_secret PORT=8787 node webhook-receiver/server.mjs
@@ -70,4 +98,4 @@ ELSINORE_WEBHOOK_SECRET=els_your_secret PORT=8787 node webhook-receiver/server.m
 
 ## License
 
-MIT — Built by [STUDIO 001](https://elsinore.app/?ref=gh_oss).
+MIT — Built by [STUDIO 001](https://elsinore.app/?ref=gh_readme).
