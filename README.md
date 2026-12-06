@@ -28,6 +28,8 @@ Then ask your agent, e.g. *"What price changes and new products did tracked US T
 
 You can also browse the tools and test the endpoint online via the [Glama connector listing](https://glama.ai/mcp/connectors/app.elsinore/tiktok-shop-alerts).
 
+**Human-readable setup page:** [elsinore.app/tiktok-shop-mcp](https://elsinore.app/tiktok-shop-mcp?ref=gh_readme)
+
 **For sellers (no code):** get free email alerts when competitors change prices or launch products at [elsinore.app](https://elsinore.app/?ref=gh_readme) (free for up to 3 shops, no card).
 
 ---
