@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 - `SECURITY.md`, this changelog, and a GitHub Actions CI workflow (`node --check`, JSON validation, offline MCP stdio smoke test).
+- `server.json` `icons` (512x512 PNG and SVG, served from `https://elsinore.app`), validated against the 2025-12-11 server schema.
 
 ## [1.0.0] - 2026-12-06
 

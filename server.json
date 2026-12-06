@@ -5,6 +5,22 @@
   "description": "Live US TikTok Shop competitor price drops, promo swaps, and new SKU alerts with TikTok links.",
   "version": "1.0.0",
   "websiteUrl": "https://elsinore.app",
+  "icons": [
+    {
+      "src": "https://elsinore.app/_astro/app-icon-512.CMFbkdnm.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://elsinore.app/_astro/favicon-32.D-R3tPt2.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/yeongjunyoo/elsinore-tiktok-shop-alerts",
     "source": "github"
