@@ -1,0 +1,68 @@
+{
+  "name": "US TikTok Shop Competitor Price Drop & New SKU Alerts (Elsinore -> Slack/Discord)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Setup (2 minutes)\n1. Pick any tracked US TikTok Shop slug from https://elsinore.app/stores?ref=n8n_tpl (e.g. `tarte-cosmetics`, `cosrx-us`, `medicube-us-store`).\n2. Paste your Slack or Discord webhook URL in the final node.\n3. No API key needed for public 30-day feeds. Want up to 4x/day instant checks & signed webhooks for up to 25 custom shops? See https://elsinore.app/pricing?ref=n8n_tpl",
+        "height": 220,
+        "width": 440
+      },
+      "id": "note-setup",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, 80]
+    },
+    {
+      "parameters": {
+        "rule": { "interval": [{ "field": "hours", "hoursInterval": 6 }] }
+      },
+      "id": "schedule-trigger",
+      "name": "Every 6 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [180, 360]
+    },
+    {
+      "parameters": {
+        "url": "https://api.elsinore.app/v1/events?limit=50",
+        "options": { "response": { "response": { "responseFormat": "json" } } }
+      },
+      "id": "fetch-events",
+      "name": "Fetch Elsinore Public Changes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [420, 360]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.first().json.events || [];\nconst staticData = $getWorkflowStaticData('global');\nconst lastId = Number(staticData.lastEventId || 0);\nconst fresh = items.filter((e) => Number(e.id) > lastId && ['price_change', 'new_listing', 'promo_change'].includes(e.kind));\nif (fresh.length) {\n  staticData.lastEventId = Math.max(...fresh.map((e) => Number(e.id)));\n}\nreturn fresh.slice(0, 10).map((e) => ({\n  json: {\n    id: e.id,\n    shop: e.shop_name || e.seller_id,\n    kind: e.kind,\n    detected_at: e.detected_at,\n    title: e.data?.title || 'Untitled',\n    tiktok_url: e.data?.url || '',\n    elsinore_url: e.slug ? `https://elsinore.app/stores/${e.slug}?ref=n8n_tpl` : 'https://elsinore.app/stores?ref=n8n_tpl'\n  }\n}));"
+      },
+      "id": "dedupe-filter",
+      "name": "Deduplicate New Changes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 360]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REPLACE/WITH/YOUR_WEBHOOK",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: `[${$json.shop}] ${$json.kind}: ${$json.title}\\nChecked: ${$json.detected_at}\\nTikTok: ${$json.tiktok_url}\\nHistory: ${$json.elsinore_url}` }) }}"
+      },
+      "id": "notify-slack",
+      "name": "Send Alert to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [920, 360]
+    }
+  ],
+  "connections": {
+    "Every 6 Hours": { "main": [[{ "node": "Fetch Elsinore Public Changes", "type": "main", "index": 0 }]] },
+    "Fetch Elsinore Public Changes": { "main": [[{ "node": "Deduplicate New Changes", "type": "main", "index": 0 }]] },
+    "Deduplicate New Changes": { "main": [[{ "node": "Send Alert to Slack", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}
