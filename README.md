@@ -14,7 +14,7 @@ Every change includes an **exact check timestamp** and a **direct TikTok Shop so
 
 Hosted remote MCP server (Streamable HTTP) at `https://api.elsinore.app/mcp` — no API key, no sign-up, no TikTok Seller OAuth.
 
-**Try it in your browser first (1 click, no install):** [elsinore.app/tiktok-shop-mcp](https://elsinore.app/tiktok-shop-mcp?ref=gh_oss) — run the tools against live data before adding the server to any client.
+**Try it in your browser first (1 click, no install):** [elsinore.app/tiktok-shop-mcp#playground](https://elsinore.app/tiktok-shop-mcp?ref=gh_oss#playground) — the playground runs all 5 read-only tools, the 3 starter prompts, and the 2 read-only resources against live data, with no client, sign-up, or API key, before you add the server anywhere.
 
 **Claude Code:**
 ```bash
@@ -39,6 +39,11 @@ url = "https://api.elsinore.app/mcp"
 ```
 
 Then ask your agent, e.g. *"What price changes and new products did tracked US TikTok Shop stores post recently?"* — it will call `get_recent_events`. Tools: `list_tracked_stores`, `resolve_tiktok_shop_url`, `get_store_events`, `get_store_products`, `get_recent_events`.
+
+**Filter one store's changes by type:** `get_store_events` takes an optional `kind` argument: `all` (default), `price_change`, `promo_change`, `new_listing`, or `delisted`. Any other value is rejected with JSON-RPC `-32602`. Use it on stores that launch a lot of products, so price moves aren't buried under new listings:
+```bash
+curl -s -X POST https://api.elsinore.app/mcp   -H "content-type: application/json" -H "accept: application/json, text/event-stream"   -d '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"get_store_events","arguments":{"store":"dream-pairs","kind":"price_change","limit":5}}}'
+```
 
 Stores can be passed as a slug (`cosrx-us`), a store name (`COSRX US`), a TikTok `@handle` (`@cosrxus`), or a numeric `seller_id`. Name and `@handle` matching is local to the tracked-store list (call `list_tracked_stores` if unsure).
 
@@ -113,7 +118,7 @@ Give Claude Desktop, Cursor, Windsurf, or any MCP-compatible agent live access t
 **Available MCP Tools:**
 - `list_tracked_stores` — list public US TikTok Shop stores with active SKU counts & change volume
 - `resolve_tiktok_shop_url` — resolve any TikTok Shop `/shop/store/...`, `/shop/pdp/...`, or short share link (`vt.tiktok.com/...`, `tiktok.com/t/...`)
-- `get_store_events` — timestamped price changes, promo-badge swaps, new listings, and delistings (last 30 days)
+- `get_store_events` — timestamped price changes, promo-badge swaps, new listings, and delistings (last 30 days); optional `kind` filter (`all` | `price_change` | `promo_change` | `new_listing` | `delisted`) on the hosted server
 - `get_store_products` — list active products sorted by `new` (0-sold launches), `rising`, or `sold`
 - `get_recent_events` — latest changes across all tracked US TikTok Shop storefronts
 
