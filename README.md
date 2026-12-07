@@ -4,6 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Glama MCP connector](https://glama.ai/mcp/connectors/app.elsinore/tiktok-shop-alerts/badges/score.svg)](https://glama.ai/mcp/connectors/app.elsinore/tiktok-shop-alerts)
 [![Glama MCP server](https://glama.ai/mcp/servers/yeongjunyoo/elsinore-tiktok-shop-alerts/badges/score.svg)](https://glama.ai/mcp/servers/yeongjunyoo/elsinore-tiktok-shop-alerts)
+[![mcpservers.org](https://img.shields.io/badge/mcpservers.org-listed-blue)](https://mcpservers.org/servers/elsinore-app-tiktok-shop-mcp)
 
 Open-source MCP server, Google Sheets tracker, n8n workflow template, and signed webhook receiver for **[Elsinore](https://elsinore.app/?ref=gh_readme)** — the US TikTok Shop competitor price, promotion, and new-product tracker.
 
@@ -26,6 +27,17 @@ claude mcp add --transport http elsinore https://api.elsinore.app/mcp
 ```
 
 Then ask your agent, e.g. *"What price changes and new products did tracked US TikTok Shop stores post recently?"* — it will call `get_recent_events`. Tools: `list_tracked_stores`, `resolve_tiktok_shop_url`, `get_store_events`, `get_store_products`, `get_recent_events`.
+
+Stores can be passed as a slug (`cosrx-us`), a store name (`COSRX US`), a TikTok `@handle` (`@cosrxus`), or a numeric `seller_id`. Name and `@handle` matching is local to the tracked-store list (call `list_tracked_stores` if unsure).
+
+**Quick test (no client needed)** — lists the 5 tools:
+```bash
+curl -s -X POST https://api.elsinore.app/mcp \
+  -H "content-type: application/json" -H "accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+Listed on the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=elsinore) (`app.elsinore/tiktok-shop-alerts`), [Glama](https://glama.ai/mcp/servers/yeongjunyoo/elsinore-tiktok-shop-alerts), and [mcpservers.org](https://mcpservers.org/servers/elsinore-app-tiktok-shop-mcp).
 
 You can also browse the tools and test them online before installing: the hosted endpoint on the [Glama connector listing](https://glama.ai/mcp/connectors/app.elsinore/tiktok-shop-alerts), and this repo's stdio server (quality score, tool schemas, MCP Inspector) on the [Glama server listing](https://glama.ai/mcp/servers/yeongjunyoo/elsinore-tiktok-shop-alerts).
 
