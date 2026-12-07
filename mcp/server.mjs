@@ -85,7 +85,7 @@ const TOOLS = [
 ];
 
 async function fetchJson(path) {
-  const res = await fetch(`${API}${path}`, { headers: { accept: "application/json", "user-agent": "elsinore-mcp/1.0.0" } });
+  const res = await fetch(`${API}${path}`, { headers: { accept: "application/json", "user-agent": "elsinore-mcp/1.0.1" } });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(`Elsinore API ${res.status}: ${JSON.stringify(data)}`);
   return data;
@@ -185,7 +185,7 @@ rl.on("line", async (line) => {
         result: {
           protocolVersion: "2024-11-05",
           capabilities: { tools: {} },
-          serverInfo: { name: "elsinore-mcp", version: "1.0.0" },
+          serverInfo: { name: "elsinore-mcp", version: "1.0.1" },
         },
       });
     } else if (method === "notifications/initialized") {
