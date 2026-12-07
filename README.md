@@ -37,6 +37,20 @@ curl -s -X POST https://api.elsinore.app/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
+**See live data in one command** — the 2 latest verified changes across tracked US TikTok Shop stores:
+```bash
+curl -s -X POST https://api.elsinore.app/mcp \
+  -H "content-type: application/json" -H "accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"get_recent_events","arguments":{"limit":2}}}'
+```
+
+**Built-in starter prompts** (hosted server, `prompts/list` / `prompts/get`) — pick one from your client's prompt menu:
+- `competitor-daily-brief` (optional `store`) — the last day of price changes, promo-badge swaps, and new launches, with an `elsinore_url` link per item.
+- `audit-store-pricing` (required `store`) — a store's recent price changes and promo swaps read against list price.
+- `spot-new-launches` (optional `store`) — newly listed products for one store or across all tracked stores.
+
+All three only read public data; they ask the model to cite the returned rows and not to estimate GMV, revenue, or discount percentages.
+
 Listed on the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=elsinore) (`app.elsinore/tiktok-shop-alerts`), [Glama](https://glama.ai/mcp/servers/yeongjunyoo/elsinore-tiktok-shop-alerts), and [mcpservers.org](https://mcpservers.org/servers/elsinore-app-tiktok-shop-mcp).
 
 You can also browse the tools and test them online before installing: the hosted endpoint on the [Glama connector listing](https://glama.ai/mcp/connectors/app.elsinore/tiktok-shop-alerts), and this repo's stdio server (quality score, tool schemas, MCP Inspector) on the [Glama server listing](https://glama.ai/mcp/servers/yeongjunyoo/elsinore-tiktok-shop-alerts).
