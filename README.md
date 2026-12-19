@@ -6,6 +6,8 @@
 [![Glama MCP server](https://glama.ai/mcp/servers/yeongjunyoo/elsinore-tiktok-shop-alerts/badges/score.svg)](https://glama.ai/mcp/servers/yeongjunyoo/elsinore-tiktok-shop-alerts)
 [![mcpservers.org](https://img.shields.io/badge/mcpservers.org-listed-blue)](https://mcpservers.org/servers/elsinore-app-tiktok-shop-mcp)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-yeongjunyoo-elsinore-tiktok-shop-alerts-77b052a7/badge.svg)](https://www.tensorblock.co/mcp/servers/github-yeongjunyoo-elsinore-tiktok-shop-alerts-77b052a7)
+
 Open-source MCP server, Google Sheets tracker, n8n workflow template, and signed webhook receiver for **[Elsinore](https://elsinore.app/?ref=gh_readme)** — the US TikTok Shop competitor price, promotion, and new-product tracker.
 
 Every change includes an **exact check timestamp** and a **direct TikTok Shop source link**. Zero estimated GMV or guessed revenue.
